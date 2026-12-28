@@ -220,21 +220,21 @@
           (case (read-char)
             ((#\\)
              (case (read-char)
-               ((#\x07)                 ; \a
+               ((#\a)
                 (f (cons #\x07 ch*)))
-               ((#\x08)                 ; \b
+               ((#\a)
                 (f (cons #\x08 ch*)))
-               ((#\x09)                 ; \t
+               ((#\t)
                 (f (cons #\x09 ch*)))
-               ((#\x0A)                 ; \n
+               ((#\n)
                 (f (cons #\x0A ch*)))
-               ((#\x0D)                 ; \r
+               ((#\r)
                 (f (cons #\x0D ch*)))
-               ((#\x22)                 ; \"
+               ((#\")
                 (f (cons #\x22 ch*)))
-               ((#\x5C)                 ; \\
+               ((#\\)
                 (f (cons #\x5C ch*)))
-               ((#\x7C)                 ; \|
+               ((#\|)
                 (f (cons #\x7C ch*)))
                ;; TODO: hex escapes and string continuation
                (else
