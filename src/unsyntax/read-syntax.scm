@@ -222,7 +222,7 @@
              (case (read-char)
                ((#\a)
                 (f (cons #\x07 ch*)))
-               ((#\a)
+               ((#\b)
                 (f (cons #\x08 ch*)))
                ((#\t)
                 (f (cons #\x09 ch*)))
