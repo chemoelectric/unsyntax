@@ -164,9 +164,24 @@
       (define (code-point->character val)
 	(unless (or (<= 0 val #xD7FF)
 		    (<= #xE000 val #x10FFFF))
-	  (reader-error "invalid unicode code point ‘#x~s’"
+	  (reader-error "invalid unicode code point ‘#x~a’"
                         (number->string val 16)))
 	(integer->char val))
+      (define (hex-in-string)
+        (let ((token (read-token)))
+          (when (zero? (string-length token))
+            (reader-error "incomplete hex escape ‘\\x’"))
+          (let ((value (hex-scalar-value (string-append "x" token))))
+            (unless value
+              (reader-error "invalid hex escape ‘\\x~a’" token))
+            (let ((semi (read-char)))
+              (cond
+                ((eof-object? semi)
+                 (reader-error "incomplete hex escape ‘\\x~a’" token))
+                ((not (char=? #\; semi))
+                 (reader-error "semicolon missing in hex escape ‘\\x~a’"
+                               token))
+                (else (code-point->character value)))))))
       (define (read-abbreviation name)
 	(define id (make-syntax name))
 	(make-syntax (list id (read-datum))))
@@ -236,7 +251,9 @@
                 (f (cons #\x5C ch*)))
                ((#\|)
                 (f (cons #\x7C ch*)))
-               ;; TODO: hex escapes and string continuation
+               ((#\x)
+                (f (cons (hex-in-string) ch*)))
+               ;; TODO: string continuation
                (else
                 => (lambda (ch)
                      (reader-error "invalid escape `\\~a' in string" ch)))))
