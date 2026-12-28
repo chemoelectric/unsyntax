@@ -55,3 +55,5 @@ Makefile.in
 /GNUmakefile
 /maint.mk
 /README-release
+
+___build___

@@ -220,13 +220,23 @@
           (case (read-char)
             ((#\\)
              (case (read-char)
-               ((#\")
-                (f (cons #\" ch*)))
-               ((#\\)
-                (f (cons #\\ ch*)))
-               ((#\n)
-                (f (cons #\newline ch*)))
-               ;; TODO: More escapes.
+               ((#\x07)                 ; \a
+                (f (cons #\x07 ch*)))
+               ((#\x08)                 ; \b
+                (f (cons #\x08 ch*)))
+               ((#\x09)                 ; \t
+                (f (cons #\x09 ch*)))
+               ((#\x0A)                 ; \n
+                (f (cons #\x0A ch*)))
+               ((#\x0D)                 ; \r
+                (f (cons #\x0D ch*)))
+               ((#\x22)                 ; \"
+                (f (cons #\x22 ch*)))
+               ((#\x5C)                 ; \\
+                (f (cons #\x5C ch*)))
+               ((#\x7C)                 ; \|
+                (f (cons #\x7C ch*)))
+               ;; TODO: hex escapes and string continuation
                (else
                 => (lambda (ch)
                      (reader-error "invalid escape `\\~a' in string" ch)))))
