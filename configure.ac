@@ -1,4 +1,5 @@
 # Copyright © Marc Nieper-Wißkirchen (2020).
+# Copyright © Barry Schwartz (2026).
 
 # This file is part of unsyntax.
 
@@ -26,8 +27,8 @@
 AC_PREREQ([2.69])
 AC_INIT([Unsyntax],
         [m4_esyscmd([build-aux/git-version-gen .tarball-version])],
-        [bug@unsyntax.org], [],
-        [https://www.unsyntax.org])
+        [https://github.com/chemoelectric/unsyntax], [],
+        [https://github.com/chemoelectric/unsyntax])
 AC_CONFIG_SRCDIR([src/build-stdlibs.scm])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIR([m4])
