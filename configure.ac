@@ -26,7 +26,8 @@
 
 AC_PREREQ([2.69])
 AC_INIT([Unsyntax],
-        [m4_esyscmd([build-aux/git-version-gen .tarball-version])],
+dnl        [m4_esyscmd([build-aux/git-version-gen .tarball-version])],
+        [1.0.0-chemoelectric-devel-branch],
         [https://github.com/chemoelectric/unsyntax], [],
         [https://github.com/chemoelectric/unsyntax])
 AC_CONFIG_SRCDIR([src/build-stdlibs.scm])

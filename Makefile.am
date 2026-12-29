@@ -1,4 +1,5 @@
 # Copyright © Marc Nieper-Wißkirchen (2020).
+# Copyright © Barry Schwartz (2026).
 
 # This file is part of unsyntax.
 
@@ -29,6 +30,7 @@ EXTRA_DIST = $(top_srcdir)/.prev-version $(top_srcdir)/.version
 BUILT_SOURCES = $(top_srcdir)/.version
 MOSTLYCLEANFILES =
 CLEANFILES =
+DISTCLEANFILES =
 MAINTAINERCLEANFILES =
 TESTS =
 noinst_LIBRARIES =
@@ -56,15 +58,26 @@ include $(top_srcdir)/doc/local.mk
 include $(top_srcdir)/man/local.mk
 include $(top_srcdir)/tests/local.mk
 
+dummy.c: Makefile.am
+	echo > $@-t && mv $@-t $@
+DISTCLEANFILES += dummy.c
+
 $(top_srcdir)/.version:
 	$(AM_V_GEN)echo $(VERSION) > $@-t && mv $@-t $@
 dist-hook: gen-ChangeLog
 	$(AM_V_at)echo $(VERSION) > $(distdir)/.tarball-version
 	$(AM_V_at)chmod u+w $(distdir)/$(man_MANS)
 
+HG_CHANGELOG_TEMPLATE = "{ifeq(bookmarks,'','','{bookmarks}\n')}{localdate(date, 'UTC')|date|isodate}\n{author}\ngit:       {gitnode}\nmercurial: {node}\nrevision:  {rev}\nparents:   {ifeq(p1.rev,'-1','','{p1.rev}')}{ifeq(p2.rev,'-1','',' {p2.rev}')}\n\n{indent('{desc|fill68}','  ')}\n\n\n"
+
 .PHONY: gen-ChangeLog
 gen-ChangeLog:
-	$(AM_V_GEN)if test -d .git; then		\
+	$(AM_V_GEN)if test -d $(top_srcdir)/.hg; then	\
+	  hg log -G -T $(HG_CHANGELOG_TEMPLATE) 	\
+	    -C $(top_srcdir) > $(distdir)/cl-t &&	\
+	  { rm -f  $(distdir)/ChangeLog &&		\
+	    mv $(distdir)/cl-t $(distdir)/ChangeLog; }	\
+	elif test -d $(top_srcdir)/.git; then		\
 	  $(top_srcdir)/build-aux/gitlog-to-changelog	\
 	    > $(distdir)/cl-t &&			\
 	  { rm -f $(distdir)/ChangeLog &&		\

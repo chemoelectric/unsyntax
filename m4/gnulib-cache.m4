@@ -29,19 +29,18 @@
 # Specification in the form of a command-line invocation:
 # gnulib-tool --import \
 #  --local-dir=gl \
-#  --lib=libunsyntax \
+#  --lib=libgnu \
 #  --source-base=lib \
 #  --m4-base=m4 \
 #  --doc-base=doc \
 #  --tests-base=tests \
 #  --aux-dir=build-aux \
-#  --makefile-name=gnulib.mk \
+#  --automake-subdir \
 #  --no-conditional-dependencies \
 #  --no-libtool \
 #  --macro-prefix=gl \
 #  git-version-gen \
 #  gitlog-to-changelog \
-#  non-recursive-gnulib-prefix-hack \
 #  readme-release
 
 # Specification in the form of a few gnulib-tool.m4 macro invocations:
@@ -49,7 +48,6 @@ gl_LOCAL_DIR([gl])
 gl_MODULES([
   git-version-gen
   gitlog-to-changelog
-  non-recursive-gnulib-prefix-hack
   readme-release
 ])
 gl_AVOID([])
@@ -58,8 +56,9 @@ gl_M4_BASE([m4])
 gl_PO_BASE([])
 gl_DOC_BASE([doc])
 gl_TESTS_BASE([tests])
-gl_LIB([libunsyntax])
-gl_MAKEFILE_NAME([gnulib.mk])
+gl_LIB([libgnu])
+gl_MAKEFILE_NAME([])
+gl_AUTOMAKE_SUBDIR
 gl_MACRO_PREFIX([gl])
 gl_PO_DOMAIN([])
 gl_WITNESS_C_MACRO([])
