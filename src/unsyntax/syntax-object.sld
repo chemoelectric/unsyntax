@@ -1,3 +1,4 @@
+;; Copyright © Barry Schwartz (2026).
 ;; Copyright © Marc Nieper-Wißkirchen (2020).
 
 ;; This file is part of unsyntax.
@@ -40,4 +41,7 @@
        (chibi
         (include-library-declarations
          "syntax-object/chibi-declarations.scm"))
-       (else)))))
+       (chicken-6
+        (include-library-declarations
+         "syntax-object/chicken-declarations.scm"))
+       (else)))) )

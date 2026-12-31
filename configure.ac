@@ -46,6 +46,13 @@ gl_EARLY
 AC_PROG_MKDIR_P
 AC_PROG_SED
 AC_PATH_PROG([chibi_scheme], [chibi-scheme])
+AC_PATH_PROG([gosh], [gosh])
+AC_PATH_PROG([sagittarius], [sagittarius])
+AC_PATH_PROG([gsi], [gsi])
+AC_PATH_PROG([gsc], [gsc])
+AC_PATH_PROG([csi], [csi])
+AC_PATH_PROG([csc], [csc])
+AC_PATH_PROG([chicken_install], [chicken-install])
 
 AM_CONDITIONAL([BUILD_FROM_GIT], [test -d "$srcdir/.git"])
 AM_CONDITIONAL([GIT_CROSS_COMPILING],
