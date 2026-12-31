@@ -1,5 +1,5 @@
-;; Copyright © Marc Nieper-Wißkirchen (2020).
 ;; Copyright © Barry Schwartz (2026).
+;; Copyright © Marc Nieper-Wißkirchen (2020).
 
 ;; This file is part of unsyntax.
 
@@ -38,9 +38,9 @@
 (define (emit-version)
   (write-string (format "~a ~a~%"
                         (package-name) (package-version)))
-  (write-string (format "Copyright (C) ~a Marc Nieper-Wißkirchen~%\
-                         Copyright (C) ~a Barry Schwartz~%"
-                        (mnw-copyright-year) (copyright-year)))
+  (write-string (format "Copyright (C) ~a Barry Schwartz~%\
+                         Copyright (C) ~a Marc Nieper-Wißkirchen~%"
+                        (copyright-year) (mnw-copyright-year)))
   (write-string "
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.

@@ -1,3 +1,4 @@
+;; Copyright © Barry Schwartz (2026).
 ;; Copyright © Marc Nieper-Wißkirchen (2020).
 
 ;; This file is part of unsyntax.
@@ -37,6 +38,7 @@
                                  the-known-features
                                  (host-features))
      (string->symbol name)
+     (string->symbol (string-append name "-chemoelectric"))
      (string->symbol (format "~a-~a" name (package-version))))))
 
 (define current-features

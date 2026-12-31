@@ -1,5 +1,5 @@
-;; Copyright © Marc Nieper-Wißkirchen (2020).
 ;; Copyright © Barry Schwartz (2026).
+;; Copyright © Marc Nieper-Wißkirchen (2020).
 
 ;; This file is part of unsyntax.
 
