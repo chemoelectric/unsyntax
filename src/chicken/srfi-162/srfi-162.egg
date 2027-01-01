@@ -1,0 +1,10 @@
+;; srfi-162.egg
+
+((synopsis "SRFI-162: Comparators sublibrary")
+ (license "BSD-2")
+ (category data)
+ (test-dependencies test)
+ (author "John Cowan")
+ (maintainer "Jules Altfas")
+ (components (extension srfi-162)))
+              

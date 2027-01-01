@@ -1,0 +1,7 @@
+;;  -*- scheme -*-
+;; srfi-162.release-info
+
+(repo git "git://codeberg.org/jrapdx/srfi-162.git")
+(uri targz "https://codeberg.org/jrapdx/srfi-162/archive/{egg-release}.tar.gz")
+
+(release "0.1.0")

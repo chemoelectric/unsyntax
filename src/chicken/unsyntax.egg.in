@@ -24,6 +24,7 @@
 ;; SOFTWARE.
 
 ((synopsis "Unsyntax Scheme")
+ (category code-generation)
  (license "MIT")
  (version "1.0.0")
  (dependencies box srfi-1 srfi-27 srfi-37
@@ -38,6 +39,23 @@
                "-I" "@abs_top_builddir@/src/unsyntax"
                "-I" "@abs_top_srcdir@/src/unsyntax"))
  (components
+  (program build-stdlibs
+           (source "@abs_top_srcdir@/src/build-stdlibs.scm")
+           (component-dependencies srfi-59
+                                   unsyntax.backend
+                                   unsyntax.bootstrap
+                                   unsyntax.error
+                                   unsyntax.expander
+                                   unsyntax.gensym
+                                   unsyntax.program-name
+                                   unsyntax.identifier
+                                   unsyntax.interface
+                                   unsyntax.library
+                                   unsyntax.library-locator
+                                   unsyntax.rib
+                                   unsyntax.store
+                                   unsyntax.variable
+                                   unsyntax.version-etc))
   (extension unsyntax.bootstrap
              (source "@abs_top_srcdir@/src/unsyntax/bootstrap.sld"
                      (source-dependencies "@abs_top_srcdir@/src/unsyntax/bootstrap.scm"))
@@ -62,7 +80,8 @@
   (extension unsyntax.runtime
              (source "@abs_top_srcdir@/src/unsyntax/runtime.sld"
                      (source-dependencies "@abs_top_srcdir@/src/unsyntax/runtime.scm"
-                                          "@abs_top_srcdir@/src/unsyntax/stdlibs/runtime-exports.scm"))
+                                          "@abs_top_srcdir@/src/unsyntax/stdlibs/runtime-exports.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm"))
              (component-dependencies srfi-111
                                      unsyntax.auxiliary-syntax
                                      unsyntax.define-record-type
@@ -103,7 +122,8 @@
                                      unsyntax.syntax))
   (extension unsyntax.expand
              (source "@abs_top_srcdir@/src/unsyntax/expand.sld"
-                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/expand.scm"))
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/expand.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm"))
              (component-dependencies srfi-59
                                      unsyntax.backend
                                      unsyntax.error
@@ -160,7 +180,8 @@
                                      unsyntax.variable))
   (extension unsyntax.backend
              (source "@abs_top_srcdir@/src/unsyntax/backend.sld"
-                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/backend.scm"))
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/backend.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm"))
              (component-dependencies unsyntax.rib
                                      unsyntax.gensym
                                      unsyntax.eval
@@ -200,7 +221,8 @@
                                      unsyntax.syntax))
   (extension unsyntax.read-syntax
              (source "@abs_top_srcdir@/src/unsyntax/read-syntax.sld"
-                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/read-syntax.scm"))
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/read-syntax.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm"))
              (component-dependencies srfi-59
                                      unsyntax.error
                                      unsyntax.position
@@ -214,12 +236,14 @@
                                      unsyntax.syntax))
   (extension unsyntax.identifier
              (source "@abs_top_srcdir@/src/unsyntax/identifier.sld"
-                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/identifier.scm"))
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/identifier.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm"))
              (component-dependencies unsyntax.gensym
                                      unsyntax.syntax))
   (extension unsyntax.rib
              (source "@abs_top_srcdir@/src/unsyntax/rib.sld"
-                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/rib.scm"))
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/rib.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm"))
              (component-dependencies unsyntax.error
                                      unsyntax.gensym
                                      unsyntax.identifier
@@ -231,7 +255,8 @@
                                      unsyntax.symbol))
   (extension unsyntax.syntax
              (source "@abs_top_srcdir@/src/unsyntax/syntax.sld"
-                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/syntax.scm"))
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/syntax.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm"))
              (component-dependencies unsyntax.error
                                      unsyntax.gensym
                                      unsyntax.syntax-object))
@@ -252,7 +277,8 @@
                      (source-dependencies "@abs_top_srcdir@/src/unsyntax/source-location.scm")))
   (extension unsyntax.library
              (source "@abs_top_srcdir@/src/unsyntax/library.sld"
-                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/library.scm")))
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/library.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm")))
   (extension unsyntax.features
              (source "@abs_top_srcdir@/src/unsyntax/features.sld"
                      (source-dependencies "@abs_top_srcdir@/src/unsyntax/features.scm"))
@@ -262,7 +288,8 @@
                      (source-dependencies "@abs_top_srcdir@/src/unsyntax/command-line.scm")))
   (extension unsyntax.variable
              (source "@abs_top_srcdir@/src/unsyntax/variable.sld"
-                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/variable.scm"))
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/variable.scm"
+                                          "@abs_top_srcdir@/src/chicken/srfi-162/srfi/128/162-impl.scm"))
              (component-dependencies unsyntax.gensym))
   (extension unsyntax.transformer
              (source "@abs_top_srcdir@/src/unsyntax/transformer.sld"

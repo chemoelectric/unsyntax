@@ -56,6 +56,9 @@
           (unsyntax syntax)
           (unsyntax chicken-cond))
   (cond-expand
-    ((library (srfi 162))
-     (import (srfi 162)))
+    (chicken
+     ;; The SRFI-128 and SRFI-162 eggs may not be quite compatible
+     ;; with each other. Here is a workaround.
+     (import (scheme char))
+     (include "../chicken/srfi-162/srfi/128/162-impl.scm"))
     (else)))
