@@ -335,34 +335,34 @@
              (source "@abs_top_srcdir@/src/unsyntax/eval.sld"))
   (extension unsyntax.config
              (source "@abs_top_builddir@/src/unsyntax/config.sld"))
-  (extension srfi.:1
-             (source "@abs_top_srcdir@/src/chicken/srfi-1-lists/srfi-1-lists.scm"))
-  (extension srfi.:1.lists
-             (source "@abs_top_srcdir@/src/chicken/srfi-1-lists/srfi-1-lists.scm"))
-  (extension srfi.:2
-             (source "@abs_top_srcdir@/src/chicken/srfi-2-and-let/srfi-2-and-let.scm"))
-  (extension srfi.:2.and-let*
-             (source "@abs_top_srcdir@/src/chicken/srfi-2-and-let/srfi-2-and-let.scm"))
+  ;;(extension srfi.:1
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-1-lists/srfi-1-lists.scm"))
+  ;;(extension srfi.:1.lists
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-1-lists/srfi-1-lists.scm"))
+  ;;(extension srfi.:2
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-2-and-let/srfi-2-and-let.scm"))
+  ;;(extension srfi.:2.and-let*
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-2-and-let/srfi-2-and-let.scm"))
   (extension srfi-59
              (source "@abs_top_srcdir@/src/chicken/srfi-59/srfi-59.scm"))
-  (extension srfi.:59
-             (source "@abs_top_srcdir@/src/chicken/srfi-59/srfi-59.scm"))
-  (extension srfi.:59.vicinities
-             (source "@abs_top_srcdir@/src/chicken/srfi-59/srfi-59.scm"))
+  ;;(extension srfi.:59
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-59/srfi-59.scm"))
+  ;;(extension srfi.:59.vicinities
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-59/srfi-59.scm"))
   (extension srfi-111
              (source "@abs_top_srcdir@/src/chicken/srfi-111/srfi-111.scm"))
-  (extension srfi.:111
-             (source "@abs_top_srcdir@/src/chicken/srfi-111/srfi-111.scm"))
-  (extension srfi.:111.boxes
-             (source "@abs_top_srcdir@/src/chicken/srfi-111/srfi-111.scm"))
-  (extension srfi.:125
-             (source "@abs_top_srcdir@/src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm"))
-  (extension srfi.:125.hashtables
-             (source "@abs_top_srcdir@/src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm"))
-  (extension srfi.:128
-             (source "@abs_top_srcdir@/src/chicken/srfi-128-comparators/srfi-128-comparators.scm"))
-  (extension srfi.:128.comparators
-             (source "@abs_top_srcdir@/src/chicken/srfi-128-comparators/srfi-128-comparators.scm"))
+  ;;(extension srfi.:111
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-111/srfi-111.scm"))
+  ;;(extension srfi.:111.boxes
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-111/srfi-111.scm"))
+  ;;(extension srfi.:125
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm"))
+  ;;(extension srfi.:125.hashtables
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm"))
+  ;;(extension srfi.:128
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-128-comparators/srfi-128-comparators.scm"))
+  ;;(extension srfi.:128.comparators
+  ;;           (source "@abs_top_srcdir@/src/chicken/srfi-128-comparators/srfi-128-comparators.scm"))
   ))
 
 ;;; local variables:

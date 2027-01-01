@@ -40,6 +40,18 @@ AM_INIT_AUTOMAKE([1.16 subdir-objects std-options]
                            [gnu], [gnits]))
 AM_SILENT_RULES([yes])
 
+AC_ARG_WITH([scheme],
+  [AS_HELP_STRING([--with-scheme=[chibi,chicken]],
+     [use scheme implementation (default is chibi)])],
+  [with_scheme=$withval],
+  [with_scheme=chibi])
+case "$with_scheme" in
+  chibi)   ;;
+  chicken) ;;
+  *) AC_MSG_ERROR([unsupported scheme implementation: “$with_scheme”])
+     ;;
+esac
+
 # Checks for programs.
 AC_PROG_CC
 gl_EARLY
@@ -63,6 +75,10 @@ AS_IF([test $cross_compiling = no], [
   HELP2MAN=:
 ])
 
+AC_SUBST([WITH_SCHEME],["$with_scheme"])
+AM_CONDITIONAL([WITH_CHIBI],[test x"$with_scheme" = xchibi])
+AM_CONDITIONAL([WITH_CHICKEN],[test x"$with_scheme" = xchicken])
+
 # For gnulib.
 gl_INIT
 
@@ -75,21 +91,15 @@ gl_INIT
 # Checks for library functions.
 
 AC_CONFIG_FILES([Makefile])
-AC_CONFIG_FILES([src/chicken/unsyntax.egg])
 
+AC_CONFIG_FILES([src/chicken/build-stdlibs/build-stdlibs.egg])
 AC_CONFIG_LINKS([src/unsyntax/stdlibs/runtime.scm:src/unsyntax/stdlibs/runtime.scm
                  src/unsyntax/stdlibs/runtime-exports.scm:src/unsyntax/stdlibs/runtime-exports.scm])
-AC_CONFIG_LINKS([src/chicken/srfi-1-lists/srfi-1-lists.egg:src/chicken/srfi-1-lists/srfi-1-lists.egg
-                 src/chicken/srfi-1-lists/srfi-1-lists.scm:src/chicken/srfi-1-lists/srfi-1-lists.scm])
-AC_CONFIG_LINKS([src/chicken/srfi-2-and-let/srfi-2-and-let.egg:src/chicken/srfi-2-and-let/srfi-2-and-let.egg
-                 src/chicken/srfi-2-and-let/srfi-2-and-let.scm:src/chicken/srfi-2-and-let/srfi-2-and-let.scm])
-AC_CONFIG_LINKS([src/chicken/srfi-125-hashtables/srfi-125-hashtables.egg:src/chicken/srfi-125-hashtables/srfi-125-hashtables.egg
-                 src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm:src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm])
-AC_CONFIG_LINKS([src/chicken/srfi-128-comparators/srfi-128-comparators.egg:src/chicken/srfi-128-comparators/srfi-128-comparators.egg
-                 src/chicken/srfi-128-comparators/srfi-128-comparators.scm:src/chicken/srfi-128-comparators/srfi-128-comparators.scm])
-AC_CONFIG_LINKS([src/chicken/srfi-59/srfi-59.egg:src/chicken/srfi-59/srfi-59.egg
-                 src/chicken/srfi-59/srfi-59.scm:src/chicken/srfi-59/srfi-59.scm])
-AC_CONFIG_LINKS([src/chicken/srfi-111/srfi-111.egg:src/chicken/srfi-111/srfi-111.egg
-                 src/chicken/srfi-111/srfi-111.scm:src/chicken/srfi-111/srfi-111.scm])
+
+AC_CONFIG_COMMANDS([with_scheme],
+  [AS_ECHO(["----------------------------------"])
+   AS_ECHO(["building unsyntax for $with_scheme"])
+   AS_ECHO(["----------------------------------"])],
+  [with_scheme="$with_scheme"])
 
 AC_OUTPUT

@@ -131,11 +131,24 @@ CLEANFILES += %D%/unsyntax/config.sld %D%/unsyntax/stdlibs.sld
 	$(AM_V_at)$(do_subst) <				\
 	$(top_srcdir)/src/unsyntax/config.sld.in > $@
 
+if WITH_CHIBI
 %D%/unsyntax/stdlibs.sld: %D%/build-stdlibs.scm %D%/stdlibs.scm	\
 %D%/unsyntax/config.sld $(scheme_sources)
 	$(AM_V_GEN)$(scheme) $(top_srcdir)/src/build-stdlibs.scm	\
 -I$(top_builddir)/src -I$(top_srcdir)/src -o $@				\
 $(top_srcdir)/src/stdlibs.scm
+endif WITH_CHIBI
+
+if WITH_CHICKEN
+%D%/unsyntax/stdlibs.sld: %D%/build-stdlibs.scm %D%/stdlibs.scm	\
+			%D%/unsyntax/config.sld $(scheme_sources) \
+			$(BUILD_STDLIBS_DIR)/build-stdlibs
+	env \
+	CHICKEN_REPOSITORY_PATH=$(BUILD_STDLIBS_DIR):`$(chicken_install) -repository` \
+	$(BUILD_STDLIBS_DIR)/build-stdlibs 			\
+		-I$(top_builddir)/src -I$(top_srcdir)/src -o $@	\
+		$(top_srcdir)/src/stdlibs.scm
+endif WITH_CHICKEN
 
 ###########
 # Scripts #

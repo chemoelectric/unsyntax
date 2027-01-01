@@ -39,8 +39,14 @@ noinst_SCRIPTS =
 dist_man_MANS =
 AM_INSTALLCHECK_STD_OPTIONS_EXEMPT =
 
+if WITH_CHIBI
 scheme = env CHIBI_MODULE_PATH= $(chibi_scheme) -h2G		\
 -A$(top_builddir)/src -A$(top_srcdir)/src $(SCHEME_FLAGS) --
+endif WITH_CHIBI
+
+if WITH_CHICKEN
+scheme = $(csi) $(CSI_FLAGS) -s
+endif WITH_CHICKEN
 
 do_subst = $(SED) -e 's,[@]PACKAGE_NAME[@],$(PACKAGE_NAME),g' \
             -e 's,[@]PACKAGE_BUGREPORT[@],$(PACKAGE_BUGREPORT),g' \
@@ -57,11 +63,10 @@ do_subst = $(SED) -e 's,[@]PACKAGE_NAME[@],$(PACKAGE_NAME),g' \
 
 include $(top_srcdir)/lib/local.mk
 include $(top_srcdir)/src/local.mk
+include $(top_srcdir)/src/chicken/local.mk
 include $(top_srcdir)/doc/local.mk
 include $(top_srcdir)/man/local.mk
 include $(top_srcdir)/tests/local.mk
-
-include chicken.am
 
 dummy.c: Makefile.am
 	echo > $@-t && mv $@-t $@
