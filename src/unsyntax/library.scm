@@ -60,7 +60,7 @@
 
 (define (get-invoke-dependencies libs)
   (reverse!
-   (let ((seen (make-hash-table (make-eq-comparator))))
+   (let ((seen (make-hash-table eq-comparator)))
      (let f ((libs libs) (deps '()))
        (if (null? libs)
            deps

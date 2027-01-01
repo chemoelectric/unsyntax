@@ -135,7 +135,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define (make-library-collector)
-  (let ((libs (make-hash-table eq-comparator)))
+  (let ((libs (make-hash-table (make-eq-comparator))))
     (case-lambda
       (()
        (hash-table-keys libs))

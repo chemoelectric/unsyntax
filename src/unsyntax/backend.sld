@@ -60,4 +60,8 @@
           (unsyntax store)
           (unsyntax syntax)
           (unsyntax variable))
+  (cond-expand
+    ((library (srfi 162))
+     (import (srfi 162)))
+    (else))
   (include "backend.scm"))

@@ -45,4 +45,8 @@
           (unsyntax source-port)
           (unsyntax source-location)
           (unsyntax syntax))
+  (cond-expand
+    ((library (srfi 162))
+     (import (srfi 162)))
+    (else))
   (include "read-syntax.scm"))

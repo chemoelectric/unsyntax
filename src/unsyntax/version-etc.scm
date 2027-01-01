@@ -24,8 +24,8 @@
 ;; CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 ;; SOFTWARE.
 
-(define (mnw-copyright-year) 2026)
-(define (copyright-year) 2026)
+(define (mnw-copyright-year) 2020)
+(define (copyright-year) 2027)
 
 (define (version-etc opt name arg . seed*)
   (emit-version)

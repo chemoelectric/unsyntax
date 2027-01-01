@@ -93,8 +93,8 @@
   (for-each proc (datum-label-refs lbl)))
 
 (define (read-syntax sp)
-  (define datum-labels (make-hash-table (make-eqv-comparator)))
-  (define reference-table (make-hash-table (make-eq-comparator)))
+  (define datum-labels (make-hash-table eqv-comparator))
+  (define reference-table (make-hash-table eq-comparator))
   (define (add-reference! stx lbl)
     (hash-table-set! reference-table stx lbl)
     (label-add-reference! lbl stx))

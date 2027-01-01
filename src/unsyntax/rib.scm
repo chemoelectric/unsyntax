@@ -30,7 +30,7 @@
 (define (make-label) (gensym "l"))
 (define label=? eq?)
 (define (label? obj) (symbol? obj))
-(define label-comparator (make-eq-comparator))
+(define label-comparator eq-comparator)
 
 (define (make-label/props label alist) (cons label alist))
 (define (label/props-label l/p) (car l/p))

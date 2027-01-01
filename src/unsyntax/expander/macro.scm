@@ -237,7 +237,7 @@
       e))))
 
 (define (build-output/closure stx k e m env)
-  (let ((table (make-hash-table eq-comparator)))
+  (let ((table (make-hash-table (make-eq-comparator))))
     (let f ((e e))
       (cond
        ((hash-table-ref/default table e #f))
@@ -331,7 +331,7 @@
 (define (sc-build-output stx e k)
   (let* ((loc (syntax-object-srcloc stx))
 	 (wrap (lambda (e) (datum->syntax #f e loc)))
-         (table (make-hash-table eq-comparator)))
+         (table (make-hash-table (make-eq-comparator))))
     (wrap
      (let g ((e e) (k k) (contexts '()))
        (let f ((e e))

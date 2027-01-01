@@ -221,7 +221,7 @@
     (append (build-defs c) exprs)))
 
 (define (build-defs c)
-  (let* ((env-table (make-hash-table (make-eq-comparator)))
+  (let* ((env-table (make-hash-table eq-comparator))
          (c
           (map (lambda (entry)
                  `(define ,(car entry)
@@ -236,7 +236,7 @@
                      c env-table)))
 
 (define (compile-constant e env-table)
-  (let ((seen (make-hash-table (make-eq-comparator)))
+  (let ((seen (make-hash-table eq-comparator))
         (intern-env!
          (lambda (env)
            (if (shift? env)

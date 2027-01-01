@@ -49,7 +49,7 @@
 ;; Identifier Tables ;;
 ;;;;;;;;;;;;;;;;;;;;;;;
 
-(define (make-identifier-table) (make-hash-table (make-eq-comparator)))
+(define (make-identifier-table) (make-hash-table eq-comparator))
 
 (define identifier-table? hash-table?)
 

@@ -1,3 +1,4 @@
+;; Copyright © Barry Schwartz (2027).
 ;; Copyright © Marc Nieper-Wißkirchen (2020).
 
 ;; This file is part of Unsyntax.
@@ -52,4 +53,9 @@
           (unsyntax features)
           (unsyntax identifier)
           (unsyntax store)
-          (unsyntax syntax)))
+          (unsyntax syntax)
+          (unsyntax chicken-cond))
+  (cond-expand
+    ((library (srfi 162))
+     (import (srfi 162)))
+    (else)))

@@ -64,4 +64,8 @@
           (unsyntax error)
           (unsyntax gensym)
           (unsyntax syntax-object))
+  (cond-expand
+    ((library (srfi 162))
+     (import (srfi 162)))
+    (else))
   (include "syntax.scm"))

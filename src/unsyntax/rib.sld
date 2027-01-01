@@ -56,4 +56,8 @@
           (unsyntax gensym)
           (unsyntax identifier)
           (unsyntax syntax))
+  (cond-expand
+    ((library (srfi 162))
+     (import (srfi 162)))
+    (else))
   (include "rib.scm"))

@@ -40,4 +40,8 @@
           (srfi 1)
           (srfi 125)
           (srfi 128))
+  (cond-expand
+    ((library (srfi 162))
+     (import (srfi 162)))
+    (else))
   (include "library.scm"))

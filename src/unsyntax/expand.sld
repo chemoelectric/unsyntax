@@ -26,6 +26,7 @@
 (define-library (unsyntax expand)
   (export expand-unsyntax)
   (import (scheme base)
+          (scheme cxr)
 	  (scheme file)
 	  (scheme process-context)
 	  (scheme write)
@@ -46,4 +47,8 @@
 	  (unsyntax store)
           (unsyntax variable)
 	  (unsyntax version-etc))
+  (cond-expand
+    ((library (srfi 162))
+     (import (srfi 162)))
+    (else))
   (include "expand.scm"))

@@ -48,4 +48,8 @@
           (srfi 128)
 	  (unsyntax gensym)
           (unsyntax syntax))
+  (cond-expand
+    ((library (srfi 162))
+     (import (srfi 162)))
+    (else))
   (include "identifier.scm"))

@@ -70,7 +70,7 @@
       (string? e)
       (vector? e)))
 
-(define (make-kwd-table) (make-hash-table eq-comparator))
+(define (make-kwd-table) (make-hash-table (make-eq-comparator)))
 
 (define (kwd-table-add! table id lbl)
   (and table
