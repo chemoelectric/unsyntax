@@ -1,0 +1,16 @@
+((synopsis "(srfi :125 hashtables)")
+ (author "Barry Schwartz")
+ (category data)
+ (license "MIT")
+ (version "1.0.0")
+ (components
+  (extension srfi.:125.hashtables
+             (source "srfi-125-hashtables.scm"))
+  (extension srfi.:125
+             (source "srfi-125-hashtables.scm"))))
+
+;;; local variables:
+;;; mode: scheme
+;;; geiser-scheme-implementation: chicken
+;;; coding: utf-8
+;;; end:

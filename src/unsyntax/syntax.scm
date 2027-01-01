@@ -61,7 +61,7 @@
   (case-lambda
     ((stx) (syntax->sexpr stx #f))
     ((stx k)
-     (let ((table (make-hash-table eq-comparator)))
+     (let ((table (make-hash-table (make-eq-comparator))))
        (let f ((stx stx))
          (let ((e (%syntax-object-expr stx)))
            (or (hash-table-ref/default table e #f)
@@ -263,7 +263,7 @@
       (symbol? e)))
 
 (define (syntax->datum stx)
-  (define table (make-hash-table eq-comparator))
+  (define table (make-hash-table (make-eq-comparator)))
   (let loop ((stx stx))
     (define datum (if (syntax-object? stx) (syntax-object-expr stx) stx))
     (cond

@@ -1,0 +1,16 @@
+((synopsis "(srfi :2 and-let*)")
+ (author "Barry Schwartz")
+ (category lang-exts)
+ (license "MIT")
+ (version "1.0.0")
+ (components
+  (extension srfi.:2.and-let*
+             (source "srfi-2-and-let.scm"))
+  (extension srfi.:2
+             (source "srfi-2-and-let.scm"))))
+
+;;; local variables:
+;;; mode: scheme
+;;; geiser-scheme-implementation: chicken
+;;; coding: utf-8
+;;; end:

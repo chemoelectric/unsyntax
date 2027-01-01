@@ -51,6 +51,7 @@ do_subst = $(SED) -e 's,[@]PACKAGE_NAME[@],$(PACKAGE_NAME),g' \
             -e 's,[@]TOP_SRCDIR[@],$(top_srcdir),g' \
             -e 's,[@]PKGDATADIR[@],$(pkgdatadir),g' \
             -e 's,[@]CHIBI_SCHEME[@],$(chibi_scheme),g' \
+	    -e 's,[@]CHICKEN_INSTALL[@],$(chicken_install),g' \
 	    -e 's,[@]CSC[@],$(csc),g' \
 	    -e 's,[@]CSI[@],$(csi),g'
 
@@ -60,12 +61,7 @@ include $(top_srcdir)/doc/local.mk
 include $(top_srcdir)/man/local.mk
 include $(top_srcdir)/tests/local.mk
 
-SYNTAX_CASE_READER = $(abs_top_builddir)/syntax-case-reader.so
-$(SYNTAX_CASE_READER): src/chicken/syntax-case-reader.scm
-	$(csc) -shared $(srcdir)/src/chicken/syntax-case-reader.scm \
-	       -o $(SYNTAX_CASE_READER)-t && \
-	       mv $(SYNTAX_CASE_READER)-t $(SYNTAX_CASE_READER)
-DISTCLEANFILES += $(SYNTAX_CASE_READER)
+include chicken.am
 
 dummy.c: Makefile.am
 	echo > $@-t && mv $@-t $@

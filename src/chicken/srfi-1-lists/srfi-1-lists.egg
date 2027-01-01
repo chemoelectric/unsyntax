@@ -1,0 +1,16 @@
+((synopsis "(srfi :1 lists)")
+ (author "Barry Schwartz")
+ (category data)
+ (license "MIT")
+ (version "1.0.0")
+ (components
+  (extension srfi.:1.lists
+             (source "srfi-1-lists.scm"))
+  (extension srfi.:1
+             (source "srfi-1-lists.scm"))))
+
+;;; local variables:
+;;; mode: scheme
+;;; geiser-scheme-implementation: chicken
+;;; coding: utf-8
+;;; end:

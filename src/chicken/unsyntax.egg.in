@@ -1,0 +1,207 @@
+((synopsis "Unsyntax Scheme")
+ (license "MIT")
+ (version "1.0.0")
+ (dependencies box srfi-1 srfi-27 srfi-125 srfi-128
+               srfi-158)
+ (component-options
+  (csc-options "-X" "@abs_top_builddir@/src/chicken/syntax-case-reader"
+               "-r7rs-syntax"
+               "-O2" "-d1"
+               "-I" "@abs_top_builddir@/src"
+               "-I" "@abs_top_srcdir@/src"
+               "-I" "@abs_top_builddir@/src/unsyntax"
+               "-I" "@abs_top_srcdir@/src/unsyntax"))
+ (components
+  (extension unsyntax.builder
+             (source "@abs_top_srcdir@/src/unsyntax/builder.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/builder.scm"))
+             (component-dependencies srfi-111
+                                     unsyntax.backend
+                                     unsyntax.rib
+                                     unsyntax.error
+                                     unsyntax.identifier
+                                     unsyntax.store
+                                     unsyntax.syntax
+                                     unsyntax.variable))
+  (extension unsyntax.backend
+             (source "@abs_top_srcdir@/src/unsyntax/backend.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/backend.scm"))
+             (component-dependencies unsyntax.rib
+                                     unsyntax.gensym
+                                     unsyntax.eval
+                                     unsyntax.store
+                                     unsyntax.syntax
+                                     unsyntax.variable))
+  (extension unsyntax.interface
+             (source "@abs_top_srcdir@/src/unsyntax/interface.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/interface.scm"))
+             (component-dependencies unsyntax.auxiliary-syntax
+                                     unsyntax.error
+                                     unsyntax.identifier
+                                     unsyntax.library
+                                     unsyntax.rib
+                                     unsyntax.symbol
+                                     unsyntax.syntax))
+  (extension unsyntax.store
+             (source "@abs_top_srcdir@/src/unsyntax/store.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/store/store.scm"
+                                          "@abs_top_srcdir@/src/unsyntax/store/library-table.scm"
+                                          "@abs_top_srcdir@/src/unsyntax/store/context.scm"))
+             (component-dependencies srfi-111
+                                     unsyntax.auxiliary-syntax
+                                     unsyntax.rib
+                                     unsyntax.error
+                                     unsyntax.library
+                                     unsyntax.variable))
+  (extension unsyntax.library-locator
+             (source "@abs_top_srcdir@/src/unsyntax/library-locator.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/library-locator.scm"))
+             (component-dependencies srfi-59
+                                     unsyntax.error
+                                     unsyntax.identifier
+                                     unsyntax.read-syntax
+                                     unsyntax.source-port
+                                     unsyntax.symbol
+                                     unsyntax.syntax))
+  (extension unsyntax.read-syntax
+             (source "@abs_top_srcdir@/src/unsyntax/read-syntax.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/read-syntax.scm"))
+             (component-dependencies srfi-59
+                                     unsyntax.error
+                                     unsyntax.position
+                                     unsyntax.source-port
+                                     unsyntax.source-location
+                                     unsyntax.syntax))
+  (extension unsyntax.syntactic-closure
+             (source "@abs_top_srcdir@/src/unsyntax/syntactic-closure.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/syntactic-closure.scm"))
+             (component-dependencies unsyntax.identifier
+                                     unsyntax.syntax))
+  (extension unsyntax.identifier
+             (source "@abs_top_srcdir@/src/unsyntax/identifier.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/identifier.scm"))
+             (component-dependencies unsyntax.gensym
+                                     unsyntax.syntax))
+  (extension unsyntax.rib
+             (source "@abs_top_srcdir@/src/unsyntax/rib.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/rib.scm"))
+             (component-dependencies unsyntax.error
+                                     unsyntax.gensym
+                                     unsyntax.identifier
+                                     unsyntax.syntax-object))
+  (extension unsyntax.auxiliary-syntax
+             (source "@abs_top_srcdir@/src/unsyntax/auxiliary-syntax.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/auxiliary-syntax.scm"))
+             (component-dependencies unsyntax.error
+                                     unsyntax.symbol))
+  (extension unsyntax.syntax
+             (source "@abs_top_srcdir@/src/unsyntax/syntax.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/syntax.scm"))
+             (component-dependencies unsyntax.error
+                                     unsyntax.gensym
+                                     unsyntax.syntax-object))
+  (extension unsyntax.error
+             (source "@abs_top_srcdir@/src/unsyntax/error.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/error.scm"))
+             (component-dependencies unsyntax.position
+                                     unsyntax.program-name
+                                     unsyntax.source-location
+                                     unsyntax.syntax-object))
+  (extension unsyntax.source-port
+             (source "@abs_top_srcdir@/src/unsyntax/source-port.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/source-port.scm"))
+             (component-dependencies unsyntax.position
+                                     unsyntax.unicode))
+  (extension unsyntax.source-location
+             (source "@abs_top_srcdir@/src/unsyntax/source-location.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/source-location.scm")))
+  (extension unsyntax.library
+             (source "@abs_top_srcdir@/src/unsyntax/library.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/library.scm")))
+  (extension unsyntax.features
+             (source "@abs_top_srcdir@/src/unsyntax/features.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/features.scm"))
+             (component-dependencies unsyntax.config))
+  (extension unsyntax.command-line
+             (source "@abs_top_srcdir@/src/unsyntax/command-line.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/command-line.scm")))
+  (extension unsyntax.variable
+             (source "@abs_top_srcdir@/src/unsyntax/variable.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/variable.scm"))
+             (component-dependencies unsyntax.gensym))
+  (extension unsyntax.transformer
+             (source "@abs_top_srcdir@/src/unsyntax/transformer.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/transformer.scm")))
+  (extension unsyntax.gensym
+             (source "@abs_top_srcdir@/src/unsyntax/gensym.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/gensym.scm")))
+  (extension unsyntax.symbol
+             (source "@abs_top_srcdir@/src/unsyntax/symbol.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/symbol.scm")))
+  (extension unsyntax.uuid
+             (source "@abs_top_srcdir@/src/unsyntax/uuid.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/uuid.scm")))
+  (extension unsyntax.unicode
+             (source "@abs_top_srcdir@/src/unsyntax/unicode.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/unicode.scm")))
+  (extension unsyntax.position
+             (source "@abs_top_srcdir@/src/unsyntax/position.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/position.scm")))
+  (extension unsyntax.program-name
+             (source "@abs_top_srcdir@/src/unsyntax/program-name.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/program-name.scm")))
+  (extension unsyntax.source-location
+             (source "@abs_top_srcdir@/src/unsyntax/source-location.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/source-location.scm")))
+  (extension unsyntax.syntax-object
+             (source "@abs_top_srcdir@/src/unsyntax/syntax-object.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/syntax-object.scm"
+                                          "@abs_top_srcdir@/src/unsyntax/syntax-object/chicken-declarations.scm")))
+  (extension unsyntax.version-etc
+             (source "@abs_top_srcdir@/src/unsyntax/version-etc.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/version-etc.scm"))
+             (component-dependencies unsyntax.config))
+  (extension unsyntax.define-record-type
+             (source "@abs_top_srcdir@/src/unsyntax/define-record-type.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/define-record-type.scm")))
+  (extension unsyntax.debug
+             (source "@abs_top_srcdir@/src/unsyntax/debug.sld"))
+  (extension unsyntax.eval
+             (source "@abs_top_srcdir@/src/unsyntax/eval.sld"))
+  (extension unsyntax.config
+             (source "@abs_top_builddir@/src/unsyntax/config.sld"))
+  (extension srfi.:1
+             (source "@abs_top_srcdir@/src/chicken/srfi-1-lists/srfi-1-lists.scm"))
+  (extension srfi.:1.lists
+             (source "@abs_top_srcdir@/src/chicken/srfi-1-lists/srfi-1-lists.scm"))
+  (extension srfi.:2
+             (source "@abs_top_srcdir@/src/chicken/srfi-2-and-let/srfi-2-and-let.scm"))
+  (extension srfi.:2.and-let*
+             (source "@abs_top_srcdir@/src/chicken/srfi-2-and-let/srfi-2-and-let.scm"))
+  (extension srfi-59
+             (source "@abs_top_srcdir@/src/chicken/srfi-59/srfi-59.scm"))
+  (extension srfi.:59
+             (source "@abs_top_srcdir@/src/chicken/srfi-59/srfi-59.scm"))
+  (extension srfi.:59.vicinities
+             (source "@abs_top_srcdir@/src/chicken/srfi-59/srfi-59.scm"))
+  (extension srfi-111
+             (source "@abs_top_srcdir@/src/chicken/srfi-111/srfi-111.scm"))
+  (extension srfi.:111
+             (source "@abs_top_srcdir@/src/chicken/srfi-111/srfi-111.scm"))
+  (extension srfi.:111.boxes
+             (source "@abs_top_srcdir@/src/chicken/srfi-111/srfi-111.scm"))
+  (extension srfi.:125
+             (source "@abs_top_srcdir@/src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm"))
+  (extension srfi.:125.hashtables
+             (source "@abs_top_srcdir@/src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm"))
+  (extension srfi.:128
+             (source "@abs_top_srcdir@/src/chicken/srfi-128-comparators/srfi-128-comparators.scm"))
+  (extension srfi.:128.comparators
+             (source "@abs_top_srcdir@/src/chicken/srfi-128-comparators/srfi-128-comparators.scm"))
+  ))
+
+;;; local variables:
+;;; mode: scheme
+;;; geiser-scheme-implementation: chicken
+;;; coding: utf-8
+;;; end:

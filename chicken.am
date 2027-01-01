@@ -1,0 +1,102 @@
+# Copyright © Barry Schwartz (2026).
+
+# This file is part of unsyntax.
+
+# Permission is hereby granted, free of charge, to any person
+# obtaining a copy of this software and associated documentation files
+# (the "Software"), to deal in the Software without restriction,
+# including without limitation the rights to use, copy, modify, merge,
+# publish, distribute, sublicense, and/or sell copies of the Software,
+# and to permit persons to whom the Software is furnished to do so,
+# subject to the following conditions:
+
+# The above copyright notice and this permission notice (including the
+# next paragraph) shall be included in all copies or substantial
+# portions of the Software.
+
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+# NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+# BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+# ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+# CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
+#
+# CHICKEN reader extension for syntax-case syntax.
+#
+SYNTAX_CASE_READER_DIR = $(top_builddir)/src/chicken
+SYNTAX_CASE_READER = $(SYNTAX_CASE_READER_DIR)/syntax-case-reader.so
+$(SYNTAX_CASE_READER): src/chicken/syntax-case-reader.scm
+	$(MKDIR_P) $(SYNTAX_CASE_READER_DIR) && \
+	$(csc) -shared $(srcdir)/src/chicken/syntax-case-reader.scm \
+	       -o $(SYNTAX_CASE_READER)-t && \
+	       mv $(SYNTAX_CASE_READER)-t $(SYNTAX_CASE_READER)
+CLEANFILES += $(SYNTAX_CASE_READER)
+
+#
+# CHICKEN egg for (srfi :1)
+#
+src/chicken/srfi-1-lists/srfi-1-lists.so: \
+		$(srcdir)/src/chicken/srfi-1-lists/srfi-1-lists.egg \
+		$(srcdir)/src/chicken/srfi-1-lists/srfi-1-lists.scm
+	(cd src/chicken/srfi-1-lists && $(chicken_install) -n)
+CLEANFILES += src/chicken/srfi-1-lists/srfi-1-lists.{so,o,link,import.scm}
+CLEANFILES += src/chicken/srfi-1-lists/srfi-1-lists.{build,install}.sh
+
+#
+# CHICKEN egg for (srfi :2)
+#
+src/chicken/srfi-2-and-let/srfi-2-and-let.so: \
+		$(srcdir)/src/chicken/srfi-2-and-let/srfi-2-and-let.egg \
+		$(srcdir)/src/chicken/srfi-2-and-let/srfi-2-and-let.scm
+	(cd src/chicken/srfi-2-and-let && $(chicken_install) -n)
+CLEANFILES += src/chicken/srfi-2-and-let/srfi-2-and-let.{so,o,link,import.scm}
+CLEANFILES += src/chicken/srfi-2-and-let/srfi-2-and-let.{build,install}.sh
+
+#
+# CHICKEN egg for (srfi :125)
+#
+src/chicken/srfi-125-hashtables/srfi-125-hashtables.so: \
+		$(srcdir)/src/chicken/srfi-125-hashtables/srfi-125-hashtables.egg \
+		$(srcdir)/src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm
+	(cd src/chicken/srfi-125-hashtables && $(chicken_install) -n)
+CLEANFILES += src/chicken/srfi-125-hashtables/srfi-125-hashtables.{so,o,link,import.scm}
+CLEANFILES += src/chicken/srfi-125-hashtables/srfi-125-hashtables.{build,install}.sh
+
+#
+# CHICKEN egg for (srfi :128)
+#
+src/chicken/srfi-128-comparators/srfi-128-comparators.so: \
+		$(srcdir)/src/chicken/srfi-128-comparators/srfi-128-comparators.egg \
+		$(srcdir)/src/chicken/srfi-128-comparators/srfi-128-comparators.scm
+	(cd src/chicken/srfi-128-comparators && $(chicken_install) -n)
+CLEANFILES += src/chicken/srfi-128-comparators/srfi-128-comparators.{so,o,link,import.scm}
+CLEANFILES += src/chicken/srfi-128-comparators/srfi-128-comparators.{build,install}.sh
+
+#
+# CHICKEN egg for (srfi 59)
+#
+src/chicken/srfi-59/srfi-59.so: \
+		$(srcdir)/src/chicken/srfi-59/srfi-59.egg \
+		$(srcdir)/src/chicken/srfi-59/srfi-59.scm
+	(cd src/chicken/srfi-59 && $(chicken_install) -n)
+CLEANFILES += src/chicken/srfi-59/srfi-59.{so,o,link,import.scm}
+CLEANFILES += src/chicken/srfi-59/srfi-59.{build,install}.sh
+
+#
+# CHICKEN egg for (srfi 111)
+#
+src/chicken/srfi-111/srfi-111.so: \
+		$(srcdir)/src/chicken/srfi-111/srfi-111.egg \
+		$(srcdir)/src/chicken/srfi-111/srfi-111.scm
+	(cd src/chicken/srfi-111 && $(chicken_install) -n)
+CLEANFILES += src/chicken/srfi-111/srfi-111.{so,o,link,import.scm}
+CLEANFILES += src/chicken/srfi-111/srfi-111.{build,install}.sh
+
+CHICKEN_REPOSITORY_PATH = \
+.:src/chicken:src/chicken/srfi-1-lists:src/chicken/srfi-2-and-let:src/chicken/srfi-125-hashtables:src/chicken/srfi-128-comparators:src/chicken/srfi-59:src/chicken/srfi-111:`$(chicken_install) -repository`
+
+CHICKEN_INCLUDE_PATH = \
+.:$(builddir)/src:$(builddir)/src/unsyntax:$(builddir)/src/srfi:src/scheme:$(srcdir)/src:$(srcdir)/src/unsyntax:$(srcdir)/src/srfi:src/scheme

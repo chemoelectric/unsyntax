@@ -1,0 +1,19 @@
+((synopsis "SRFI 59: Vicinity")
+ (author "Barry Schwartz")
+ (category os)
+ (license "MIT")
+ (version "1.0.0")
+ (components
+  (extension srfi-59
+             (source "srfi-59.scm"))
+  (extension srfi.:59
+             (source "srfi-59.scm"))
+  (extension srfi.:59.vicinities
+             (source "srfi-59.scm"))))
+
+
+;;; local variables:
+;;; mode: scheme
+;;; geiser-scheme-implementation: chicken
+;;; coding: utf-8
+;;; end:

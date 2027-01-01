@@ -23,12 +23,14 @@
 ;; CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 ;; SOFTWARE.
 
-(import (chicken base)
+(import (scheme base)
+        (scheme write)
+        (chicken base)
         (srfi 125)
         (srfi 128))
 (begin
   (define (syntax->datum stx)
-    (define table (make-hash-table eq-comparator))
+    (define table (make-hash-table (make-eq-comparator)))
     (let f ((stx stx))
       (let ((datum (if (syntax-object? stx)
                      (syntax-object-expr stx)
@@ -51,7 +53,8 @@
                 vector)))
          (else
           datum)))))
-  (define-record-printer (<syntax-object> stx out)
-    (write-string "#<syntax " out)
-    (write (syntax->datum stx) out)
-    (write-string ">" out)))
+  (set! (record-printer <syntax-object>)
+    (lambda (stx out)
+      (write-string "#<syntax " out)
+      (write (syntax->datum stx) out)
+      (write-string ">" out))))

@@ -1,0 +1,16 @@
+((synopsis "(srfi :128 comparators)")
+ (author "Barry Schwartz")
+ (category data)
+ (license "MIT")
+ (version "1.0.0")
+ (components
+  (extension srfi.:128.comparators
+             (source "srfi-128-comparators.scm"))
+  (extension srfi.:128
+             (source "srfi-128-comparators.scm"))))
+
+;;; local variables:
+;;; mode: scheme
+;;; geiser-scheme-implementation: chicken
+;;; coding: utf-8
+;;; end:

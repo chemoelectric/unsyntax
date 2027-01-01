@@ -1,0 +1,18 @@
+((synopsis "SRFI-111: Boxes")
+ (author "Barry Schwartz")
+ (category data)
+ (license "MIT")
+ (version "1.0.0")
+ (components
+  (extension srfi-111
+             (source "srfi-111.scm"))
+  (extension srfi.:111
+             (source "srfi-111.scm"))
+  (extension srfi.:111.boxes
+             (source "srfi-111.scm"))))
+
+;;; local variables:
+;;; mode: scheme
+;;; geiser-scheme-implementation: chicken
+;;; coding: utf-8
+;;; end:

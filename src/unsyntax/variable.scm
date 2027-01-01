@@ -29,4 +29,4 @@
       (gensym (string-append (symbol->string prefix) "."))))
 
 (define variable=? symbol=?)
-(define variable-comparator eq-comparator)
+(define variable-comparator (make-eq-comparator))

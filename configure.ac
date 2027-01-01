@@ -75,8 +75,21 @@ gl_INIT
 # Checks for library functions.
 
 AC_CONFIG_FILES([Makefile])
+AC_CONFIG_FILES([src/chicken/unsyntax.egg])
 
 AC_CONFIG_LINKS([src/unsyntax/stdlibs/runtime.scm:src/unsyntax/stdlibs/runtime.scm
                  src/unsyntax/stdlibs/runtime-exports.scm:src/unsyntax/stdlibs/runtime-exports.scm])
+AC_CONFIG_LINKS([src/chicken/srfi-1-lists/srfi-1-lists.egg:src/chicken/srfi-1-lists/srfi-1-lists.egg
+                 src/chicken/srfi-1-lists/srfi-1-lists.scm:src/chicken/srfi-1-lists/srfi-1-lists.scm])
+AC_CONFIG_LINKS([src/chicken/srfi-2-and-let/srfi-2-and-let.egg:src/chicken/srfi-2-and-let/srfi-2-and-let.egg
+                 src/chicken/srfi-2-and-let/srfi-2-and-let.scm:src/chicken/srfi-2-and-let/srfi-2-and-let.scm])
+AC_CONFIG_LINKS([src/chicken/srfi-125-hashtables/srfi-125-hashtables.egg:src/chicken/srfi-125-hashtables/srfi-125-hashtables.egg
+                 src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm:src/chicken/srfi-125-hashtables/srfi-125-hashtables.scm])
+AC_CONFIG_LINKS([src/chicken/srfi-128-comparators/srfi-128-comparators.egg:src/chicken/srfi-128-comparators/srfi-128-comparators.egg
+                 src/chicken/srfi-128-comparators/srfi-128-comparators.scm:src/chicken/srfi-128-comparators/srfi-128-comparators.scm])
+AC_CONFIG_LINKS([src/chicken/srfi-59/srfi-59.egg:src/chicken/srfi-59/srfi-59.egg
+                 src/chicken/srfi-59/srfi-59.scm:src/chicken/srfi-59/srfi-59.scm])
+AC_CONFIG_LINKS([src/chicken/srfi-111/srfi-111.egg:src/chicken/srfi-111/srfi-111.egg
+                 src/chicken/srfi-111/srfi-111.scm:src/chicken/srfi-111/srfi-111.scm])
 
 AC_OUTPUT

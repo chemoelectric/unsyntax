@@ -27,7 +27,7 @@
 ;; Library Hash Table ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;
 
-(define library-name-comparator equal-comparator)
+(define library-name-comparator (make-equal-comparator))
 (define (make-library-table) (make-hash-table library-name-comparator))
 (define (library-table-intern! name failure)
   (hash-table-intern! (current-library-table) name failure))
