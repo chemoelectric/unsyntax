@@ -38,6 +38,27 @@
                "-I" "@abs_top_builddir@/src/unsyntax"
                "-I" "@abs_top_srcdir@/src/unsyntax"))
  (components
+  (extension unsyntax.bootstrap
+             (source "@abs_top_srcdir@/src/unsyntax/bootstrap.sld"
+                     (source-dependencies "@abs_top_srcdir@/src/unsyntax/bootstrap.scm"))
+             (component-dependencies unsyntax.expander
+                                     unsyntax.interface
+                                     unsyntax.library
+                                     unsyntax.store))
+  (extension unsyntax.core-procedures
+             (source "@abs_top_srcdir@/src/unsyntax/core-procedures.sld")
+             (component-dependencies srfi-111
+                                     unsyntax.auxiliary-syntax
+                                     unsyntax.command-line
+                                     unsyntax.rib
+                                     unsyntax.error
+                                     unsyntax.expand
+                                     unsyntax.expander
+                                     unsyntax.features
+                                     unsyntax.identifier
+                                     unsyntax.scheme
+                                     unsyntax.store
+                                     unsyntax.syntax))             
   (extension unsyntax.runtime
              (source "@abs_top_srcdir@/src/unsyntax/runtime.sld"
                      (source-dependencies "@abs_top_srcdir@/src/unsyntax/runtime.scm"
